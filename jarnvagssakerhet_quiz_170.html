@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Järnvägssäkerhet – 170 frågor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.quiz-container {
+    width: 100%;
+    max-width: 850px;
+}
+
+.card {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+
+h1 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 9px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+.question {
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.45;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer {
+    width: 100%;
+    padding: 17px 18px;
+    border: 2px solid #475569;
+    border-radius: 12px;
+    background: #273449;
+    color: #f8fafc;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: #334155;
+    transform: translateY(-1px);
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.answer.correct {
+    background: #14532d;
+    border-color: #22c55e;
+}
+
+.answer.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+}
+
+.answer.reveal-correct {
+    background: #14532d;
+    border-color: #22c55e;
+}
+
+.feedback {
+    min-height: 30px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.feedback.correct-text {
+    color: #4ade80;
+}
+
+.feedback.wrong-text {
+    color: #f87171;
+}
+
+.next-button,
+.restart-button,
+.retry-button,
+.all-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.next-button:hover,
+.restart-button:hover,
+.retry-button:hover,
+.all-button:hover {
+    background: #2563eb;
+}
+
+.retry-button {
+    background: #f59e0b;
+}
+
+.retry-button:hover {
+    background: #d97706;
+}
+
+.all-button {
+    background: #16a34a;
+}
+
+.all-button:hover {
+    background: #15803d;
+}
+
+.hidden {
+    display: none;
+}
+
+/* RESULTAT */
+
+.result {
+    text-align: center;
+}
+
+.score {
+    font-size: 54px;
+    font-weight: bold;
+    margin: 20px 0 5px;
+}
+
+.percentage {
+    color: #94a3b8;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.result-message {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: #273449;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat-number {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.result-list {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.result-item {
+    padding: 15px;
+    border-radius: 10px;
+    background: #273449;
+    border-left: 5px solid;
+}
+
+.result-item.correct-result {
+    border-color: #22c55e;
+}
+
+.result-item.wrong-result {
+    border-color: #ef4444;
+}
+
+.result-question {
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.your-answer {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.correct-answer {
+    color: #4ade80;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.section-title {
+    text-align: left;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.mode-info {
+    background: #172554;
+    border: 1px solid #1d4ed8;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #bfdbfe;
+}
+
+.finished-box {
+    background: #14532d;
+    border: 1px solid #22c55e;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 20px 0;
+}
+
+.finished-box h2 {
+    margin-top: 0;
+}
+
+.small-text {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+
+    .answer {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<div class="card" id="quizCard">
+
+    <h1>🛡️ Järnvägssäkerhet</h1>
+
+    <div class="subtitle">
+        170 frågor – svåra svarsalternativ
+    </div>
+
+    <div id="modeInfo" class="mode-info hidden"></div>
+
+    <div class="top-bar">
+        <span id="questionNumber">Fråga 1 / 170</span>
+        <span id="scoreText">Rätt: 0</span>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="question" id="question"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-button hidden" id="nextButton">
+        Nästa fråga →
+    </button>
+
+</div>
+
+
+<div class="card result hidden" id="resultCard">
+
+    <h1 id="resultTitle">
+        🎉 Rundan är klar!
+    </h1>
+
+    <div class="score" id="finalScore"></div>
+
+    <div class="percentage" id="finalPercentage"></div>
+
+    <div class="result-message" id="resultMessage"></div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-number" id="correctCount">0</div>
+            <div class="stat-label">Rätt</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number" id="wrongCount">0</div>
+            <div class="stat-label">Fel</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-number" id="totalCount">0</div>
+            <div class="stat-label">Frågor</div>
+        </div>
+
+    </div>
+
+    <div id="finishedBox" class="finished-box hidden">
+
+        <h2>🏆 Alla frågor klara!</h2>
+
+        <p>
+            Du har svarat rätt på alla frågor.
+        </p>
+
+        <p class="small-text">
+            Du är nu klar med hela frågebanken.
+        </p>
+
+    </div>
+
+    <button class="retry-button hidden" id="retryWrongButton">
+        🔁 Gör om felaktiga frågor
+    </button>
+
+    <button class="all-button" id="allQuestionsButton">
+        🔄 Gör om alla frågor
+    </button>
+
+    <div class="section-title">
+        <h2>Resultat</h2>
+    </div>
+
+    <div class="result-list" id="resultList"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   HELA FRÅGEBANKEN – 170 FRÅGOR
+========================================================= */
+
+const questionBank = [
+
+/* =========================
+   DEL 1 – GRUNDLÄGGANDE
+========================= */
+
+{
+id:1,
+section:1,
+question:"Vad ska alltid sättas i första hand?",
+answer:"Människans säkerhet."
+},
+
+{
+id:2,
+section:1,
+question:"Vad ska säkerhet aldrig bygga på?",
+answer:"Antaganden eller att man tänker \"det brukar fungera\"."
+},
+
+{
+id:3,
+section:1,
+question:"Vad ska du göra om en viktig förutsättning förändras?",
+answer:"STOPP – gör en ny riskbedömning."
+},
+
+{
+id:4,
+section:1,
+question:"Ge exempel på förutsättningar som kan förändras.",
+answer:"Väder, trafik, maskiner, personal och kommunikation."
+},
+
+{
+id:5,
+section:1,
+question:"Vilka fem saker bör du fråga dig innan ett arbete börjar?",
+answer:"Var ska jag arbeta? Vilket arbete ska utföras? Vilket skydd behövs? Vilka risker finns? Hur sker utrymning? Man behöver även veta om det finns el, vilken trafik som finns och vem som ansvarar."
+},
+
+{
+id:6,
+section:1,
+question:"Vad är grundprincipen om du inte vet vem som ansvarar, vad du ska göra eller när du ska stoppa?",
+answer:"Arbetet är inte säkert och du ska inte fortsätta förrän det är klarlagt."
+},
+
+{
+id:7,
+section:1,
+question:"Har du rätt att säga STOPP om något känns osäkert?",
+answer:"Ja. Du har både rätt och ansvar att säga STOPP."
+},
+
+{
+id:8,
+section:1,
+question:"Vad innebär att säkerheten bygger på flera skyddsbarriärer?",
+answer:"Säkerheten ska inte vara beroende av en enda säkerhetsåtgärd. Flera barriärer ska tillsammans förhindra olyckor."
+},
+
+{
+id:9,
+section:1,
+question:"Vilka skyddsbarriärer nämns?",
+answer:"SOS-planering → skyddsform → skyddsåtgärd → kommunikation → arbetslag → TSM."
+},
+
+/* =========================
+   DEL 2
+========================= */
+
+{
+id:10,
+section:2,
+question:"Vad ska man utgå från innan arbete börjar?",
+answer:"Planeringen och de faktiska förutsättningarna på arbetsplatsen."
+},
+
+{
+id:11,
+section:2,
+question:"Vilka två huvudområden måste vara säkra vid arbete där både trafik och el finns?",
+answer:"Trafikskydd enligt TTJ och elsäkerhet enligt elsäkerhetsreglerna."
+},
+
+{
+id:12,
+section:2,
+question:"Täcker TTJ hela elsäkerhetssystemet?",
+answer:"Nej."
+},
+
+{
+id:13,
+section:2,
+question:"Vad betyder A-skydd?",
+answer:"Att spåret är avstängt/stängt för trafik."
+},
+
+{
+id:14,
+section:2,
+question:"Vad är en viktig princip vid arbete nära trafik?",
+answer:"Man måste veta vilket skydd som behövs och hur arbetet ska genomföras säkert innan arbetet börjar."
+},
+
+/* =========================
+   DEL 3
+========================= */
+
+{
+id:15,
+section:3,
+question:"Vad är en grundläggande förutsättning för säkert arbete?",
+answer:"Att personen är kompetent, behörig och lämplig."
+},
+
+{
+id:16,
+section:3,
+question:"Räcker det att säga \"jag har gjort det här många gånger\"?",
+answer:"Nej. Personen måste ha rätt kompetens och behörighet."
+},
+
+{
+id:17,
+section:3,
+question:"Vad kan en felaktig handling påverka?",
+answer:"Trafik, människor, el, infrastruktur samt signal- och säkerhetssystem."
+},
+
+{
+id:18,
+section:3,
+question:"Vem ställer och följer upp kompetenskraven?",
+answer:"Trafikverket."
+},
+
+{
+id:19,
+section:3,
+question:"Vad kan krävas för att få behörighet?",
+answer:"Utbildning, praktik och kunskapskontroll."
+},
+
+{
+id:20,
+section:3,
+question:"Vad ansvarar arbetsgivaren för när det gäller personalens kompetens?",
+answer:"Att personalen uppfyller kraven, har rätt behörighet, har giltig behörighet samt får repetition och fortbildning."
+},
+
+/* =========================
+   DEL 4
+========================= */
+
+{
+id:21,
+section:4,
+question:"Vad består kompetens av?",
+answer:"Kunskap + färdighet + förmåga."
+},
+
+{
+id:22,
+section:4,
+question:"Vad betyder kunskap?",
+answer:"Att du vet hur något fungerar och vad som ska göras."
+},
+
+{
+id:23,
+section:4,
+question:"Vad betyder färdighet?",
+answer:"Att du kan använda kunskapen i praktiken."
+},
+
+{
+id:24,
+section:4,
+question:"Vad betyder förmåga?",
+answer:"Att du kan hantera situationen på ett säkert sätt."
+},
+
+{
+id:25,
+section:4,
+question:"Vilka är de fyra kompetensnivåerna?",
+answer:"Vet vad som ska göras säkert; kan arbeta med stöd; kan arbeta självständigt; kan analysera och prioritera."
+},
+
+{
+id:26,
+section:4,
+question:"Är utbildning samma sak som kompetens?",
+answer:"Nej."
+},
+
+{
+id:27,
+section:4,
+question:"Hur utvecklas kompetens?",
+answer:"Utbildning ger kunskap, praktik ger färdighet och kontroll visar om personen har kompetens."
+},
+
+/* =========================
+   DEL 5
+========================= */
+
+{
+id:28,
+section:5,
+question:"Vad ska praktiken bland annat lära dig?",
+answer:"Att upptäcka risker, tolka situationer, kommunicera, agera vid avvikelser och använda rutiner i verkligheten."
+},
+
+{
+id:29,
+section:5,
+question:"Räcker det att kunna beskriva hur något ska göras?",
+answer:"Nej. Du måste också kunna utföra det säkert i verkligheten."
+},
+
+{
+id:30,
+section:5,
+question:"Hur kan kunskap kontrolleras?",
+answer:"Genom teoretiska och praktiska prov."
+},
+
+/* =========================
+   DEL 6
+========================= */
+
+{
+id:31,
+section:6,
+question:"Varför måste kompetens hållas aktuell?",
+answer:"För att regler, kunskaper, erfarenheter och arbetssätt kan förändras."
+},
+
+{
+id:32,
+section:6,
+question:"Vad innebär årlig fortbildning?",
+answer:"Repetition, nyheter, nya erfarenheter och kunskapskontroll."
+},
+
+{
+id:33,
+section:6,
+question:"Vad händer enligt anteckningarna om man missar fortbildningen?",
+answer:"Man måste göra om grundutbildningen."
+},
+
+{
+id:34,
+section:6,
+question:"Hur ofta ska en SOS-ledare enligt anteckningarna utöva funktionen?",
+answer:"Minst tre gånger per år."
+},
+
+/* =========================
+   DEL 7
+========================= */
+
+{
+id:35,
+section:7,
+question:"Varför är hälsa en säkerhetsfråga?",
+answer:"Eftersom dålig hälsa, trötthet eller påverkan kan försämra förmågan att utföra säkerhetsarbete."
+},
+
+{
+id:36,
+section:7,
+question:"Vad kan en hälsoundersökning bland annat kontrollera?",
+answer:"Syn, hörsel, fysisk hälsa, psykisk hälsa och vakenhet."
+},
+
+{
+id:37,
+section:7,
+question:"Vad gäller för alkohol och droger?",
+answer:"Totalförbud."
+},
+
+{
+id:38,
+section:7,
+question:"När kan man behöva kliva av sin säkerhetsroll?",
+answer:"Exempelvis vid olycka, allvarlig kompetensbrist, drogpåverkan, lång frånvaro eller sjukdom som påverkar arbetet."
+},
+
+{
+id:39,
+section:7,
+question:"Är det okej att säga nej och kliva av om du inte kan utföra arbetet säkert?",
+answer:"Ja. Det är ett säkert beteende."
+},
+
+/* =========================
+   DEL 8
+========================= */
+
+{
+id:40,
+section:8,
+question:"Vilka grupper nämns som behöriga att vistas i spårområdet?",
+answer:"BASÄVISTE, skydds- och säkerhetsledning, SOS-planerare samt operatörer för TSA och TA."
+},
+
+{
+id:41,
+section:8,
+question:"Behöver alla personer samma behörighet?",
+answer:"Nej. Behörigheten beror på vilken uppgift och roll personen har."
+},
+
+{
+id:42,
+section:8,
+question:"Vad behöver du känna till på en ny arbetsplats?",
+answer:"Lokal information, platsspecifika förutsättningar, spår, signaler, växlar, utrymningsvägar och andra lokala risker."
+},
+
+/* =========================
+   DEL 9
+========================= */
+
+{
+id:43,
+section:9,
+question:"Vad gör TSM?",
+answer:"TSM ansvarar för/utför skyddsåtgärder, bland annat att stänga av spår enligt planerat skydd."
+},
+
+{
+id:44,
+section:9,
+question:"Vad gör en SOS-planerare?",
+answer:"Planerar vilket skydd som ska användas."
+},
+
+{
+id:45,
+section:9,
+question:"Vad gör en SOS-ledare?",
+answer:"Ser till att skyddet fungerar på arbetsplatsen och ska finnas på plats."
+},
+
+{
+id:46,
+section:9,
+question:"Vad gör en tågklarerare?",
+answer:"Styr/hanterar trafiken."
+},
+
+{
+id:47,
+section:9,
+question:"Vad gör en tågledare?",
+answer:"Är chef för tågklarerare."
+},
+
+{
+id:48,
+section:9,
+question:"Vad gör en säkerhetsbesiktningsman?",
+answer:"Kontrollerar bana och signaler så att anläggningen är säker att trafikera."
+},
+
+{
+id:49,
+section:9,
+question:"Vad gör en eldriftledare?",
+answer:"Ansvarar för elförsörjningen."
+},
+
+{
+id:50,
+section:9,
+question:"Vad gör en elsäkerhetsledare?",
+answer:"Ansvarar för elsäkerheten."
+},
+
+{
+id:51,
+section:9,
+question:"Vad gör en ibruktagandebesiktningsman?",
+answer:"Används när något har byggts nytt eller byggts om och ska tas i bruk."
+},
+
+{
+id:52,
+section:9,
+question:"Vad gör en kopplingsledare?",
+answer:"Ansvarar för kopplingar inom elsystemet."
+},
+
+{
+id:53,
+section:9,
+question:"Vad betyder OPA?",
+answer:"Olycksplatsansvarig."
+},
+
+{
+id:54,
+section:9,
+question:"Vad gör huvud-TSM?",
+answer:"Är huvudansvarig för TSM-funktionen."
+},
+
+{
+id:55,
+section:9,
+question:"Vad gör en drifttekniker?",
+answer:"Har en teknisk/driftrelaterad funktion."
+},
+
+/* =========================
+   DEL 10
+========================= */
+
+{
+id:56,
+section:10,
+question:"Vad avgör vilket trafikeringssystem som används?",
+answer:"Framför allt hur järnvägslinjen är utrustad."
+},
+
+{
+id:57,
+section:10,
+question:"Vad är en linje?",
+answer:"Huvudspår."
+},
+
+{
+id:58,
+section:10,
+question:"Vad är ett sidospår?",
+answer:"Spår som finns på driftplats eller linjeplats."
+},
+
+{
+id:59,
+section:10,
+question:"Vad gäller för reglerna för sidospår?",
+answer:"Samma regler gäller i systemen H, M och S."
+},
+
+{
+id:60,
+section:10,
+question:"Vad är en driftplats?",
+answer:"En plats som kan övervakas mer detaljerat av tågklarerare och som har särskilda funktioner för trafikering."
+},
+
+{
+id:61,
+section:10,
+question:"Vad är en linjeplats?",
+answer:"En plats på linjen som generellt inte övervakas lika detaljerat som en driftplats."
+},
+
+{
+id:62,
+section:10,
+question:"Kan man passera från ett trafikeringssystem till ett annat?",
+answer:"Ja."
+},
+
+{
+id:63,
+section:10,
+question:"Hur anges gränsen mellan två trafikeringssystem?",
+answer:"Med en systemgränstavla."
+},
+
+{
+id:64,
+section:10,
+question:"Var kan du se vilket trafikeringssystem som gäller?",
+answer:"I linjeboken."
+},
+
+/* =========================
+   DEL 11 – H
+========================= */
+
+{
+id:65,
+section:11,
+question:"Vad står H för?",
+answer:"Hinderfrihetskontroll."
+},
+
+{
+id:66,
+section:11,
+question:"Hur övervakas System H?",
+answer:"Med ATC."
+},
+
+{
+id:67,
+section:11,
+question:"Vad finns på linjen i System H?",
+answer:"Linjeblockering."
+},
+
+{
+id:68,
+section:11,
+question:"Vad är ett linjeblock?",
+answer:"En del av linjen som delas upp och markeras med signal."
+},
+
+{
+id:69,
+section:11,
+question:"Hur är driftplatserna utrustade i System H?",
+answer:"De har fullständiga signalställverk."
+},
+
+{
+id:70,
+section:11,
+question:"Vem bevakar normalt driftplatserna?",
+answer:"Fjärrtågklarerare eller lokaltågklarerare."
+},
+
+{
+id:71,
+section:11,
+question:"Kan en driftplats vara stängd samtidigt som ett tåg passerar genom den?",
+answer:"Ja."
+},
+
+/* =========================
+   DEL 12 – M
+========================= */
+
+{
+id:72,
+section:12,
+question:"Vad står M för?",
+answer:"Manuell."
+},
+
+{
+id:73,
+section:12,
+question:"Hur övervakas bevakningssträckorna i System M?",
+answer:"Manuellt."
+},
+
+{
+id:74,
+section:12,
+question:"Hur fungerar tågklarerarna i System M?",
+answer:"Flera tågklarerare samarbetar och lämnar över ansvaret mellan varandra."
+},
+
+{
+id:75,
+section:12,
+question:"Kan driftplatser i System M sakna fullständiga signalställverk?",
+answer:"Ja."
+},
+
+{
+id:76,
+section:12,
+question:"Vad använder tågklareraren för att styra trafiken?",
+answer:"Fysiska signaler."
+},
+
+{
+id:77,
+section:12,
+question:"Hur många tåg får normalt finnas på bevakningssträckan samtidigt?",
+answer:"Endast ett tåg."
+},
+
+/* =========================
+   DEL 13 – S
+========================= */
+
+{
+id:78,
+section:13,
+question:"Vad står S för?",
+answer:"Spärrfärd."
+},
+
+{
+id:79,
+section:13,
+question:"Vad saknas på sträckan i System S?",
+answer:"Driftplatser och signalställverk på sträckan."
+},
+
+{
+id:80,
+section:13,
+question:"Hur övervakas System S?",
+answer:"Manuellt av tågklarerare."
+},
+
+{
+id:81,
+section:13,
+question:"Vad får trafikera System S?",
+answer:"Endast spärrfärder."
+},
+
+{
+id:82,
+section:13,
+question:"Vilken maxhastighet anges i anteckningarna för System S?",
+answer:"40 km/h."
+},
+
+{
+id:83,
+section:13,
+question:"Hur många tåg får finnas på sträckan?",
+answer:"Endast ett tåg på hela sträckan."
+},
+
+{
+id:84,
+section:13,
+question:"Vad händer med sträckan när spärrfärden pågår?",
+answer:"Sträckan är spärrad för annan trafik tills tåget har lämnat sträckan."
+},
+
+/* =========================
+   DEL 14 – R
+========================= */
+
+{
+id:85,
+section:14,
+question:"Vad står R för?",
+answer:"Radio."
+},
+
+{
+id:86,
+section:14,
+question:"Hur övervakas trafiken i System R?",
+answer:"Via radio."
+},
+
+{
+id:87,
+section:14,
+question:"Vilket radiosystem används?",
+answer:"Järnvägens GSM-R."
+},
+
+{
+id:88,
+section:14,
+question:"Hur kan tågens position övervakas?",
+answer:"Via radio/GPS."
+},
+
+{
+id:89,
+section:14,
+question:"Hur får tåget sitt körtillstånd?",
+answer:"Genom hyttsignalbesked, inte genom yttre signaler."
+},
+
+{
+id:90,
+section:14,
+question:"Vem kontrollerar att växeln ligger rätt?",
+answer:"Lokföraren."
+},
+
+{
+id:91,
+section:14,
+question:"Är driftplatserna bevakade i System R?",
+answer:"Ja."
+},
+
+{
+id:92,
+section:14,
+question:"Hur många tåg kan systemet enligt anteckningarna upptäcka samtidigt?",
+answer:"Maximalt åtta tåg."
+},
+
+/* =========================
+   DEL 15 – E2
+========================= */
+
+{
+id:93,
+section:15,
+question:"Vad står E2 för?",
+answer:"ETCS nivå 2."
+},
+
+{
+id:94,
+section:15,
+question:"Hur övervakas System E2?",
+answer:"Med ETCS nivå 2."
+},
+
+{
+id:95,
+section:15,
+question:"Hur får lokföraren körtillstånd?",
+answer:"Via hyttsignalbesked."
+},
+
+{
+id:96,
+section:15,
+question:"Finns hinderfrihetsspårledningar i System E2?",
+answer:"Ja."
+},
+
+{
+id:97,
+section:15,
+question:"Var visas informationen till lokföraren?",
+answer:"Inne i loket."
+},
+
+{
+id:98,
+section:15,
+question:"Vad ersätter optiska signaler på sträckan?",
+answer:"Skyltar."
+},
+
+{
+id:99,
+section:15,
+question:"Varför kan E2 vara fördelaktigt för underhållet?",
+answer:"Färre optiska signaler behöver underhållas."
+},
+
+{
+id:100,
+section:15,
+question:"Vad är en viktig fördel med ETCS?",
+answer:"Det är ett europeiskt system som bland annat underlättar trafikering över nationsgränser."
+},
+
+/* =========================
+   DEL 16 – E3
+========================= */
+
+{
+id:101,
+section:16,
+question:"Vad står E3 för?",
+answer:"ETCS nivå 2 utan hinderfrihetsspårledningar på linjen."
+},
+
+{
+id:102,
+section:16,
+question:"Hur får lokföraren körtillstånd i E3?",
+answer:"Via hyttsignalbesked."
+},
+
+{
+id:103,
+section:16,
+question:"Finns hinderfrihetsspårledningar på linjen i E3?",
+answer:"Nej."
+},
+
+{
+id:104,
+section:16,
+question:"Kan det finnas hinderfrihetsspårledningar på driftplatser?",
+answer:"Ja."
+},
+
+{
+id:105,
+section:16,
+question:"Hur kontrolleras tågets längd/närvaro när tåget lämnar en driftplats?",
+answer:"Lokföraren räknar tågets axlar och vagnar."
+},
+
+{
+id:106,
+section:16,
+question:"Vad kontrollerar detektorerna?",
+answer:"Att tåget inte har tappat någon del."
+},
+
+{
+id:107,
+section:16,
+question:"Kan flera tåg finnas mellan två detektorer i E3?",
+answer:"Ja."
+},
+
+{
+id:108,
+section:16,
+question:"Varför kan tågen köras tätare i E3?",
+answer:"Systemet använder flytande block i stället för fasta block på linjen."
+},
+
+{
+id:109,
+section:16,
+question:"Vad betyder flytande block?",
+answer:"Varje tågset utgör sitt eget block och blockgränsen följer tåget."
+},
+
+{
+id:110,
+section:16,
+question:"Vad kan lokdatorerna göra?",
+answer:"De kan kommunicera med varandra."
+},
+
+{
+id:111,
+section:16,
+question:"Vad är ETCS?",
+answer:"Ett europeiskt tågskyddssystem; i sammanhanget är det systemet/lokdatorn som finns ombord på fordonet."
+},
+
+/* =========================
+   DEL 17
+========================= */
+
+{
+id:112,
+section:17,
+question:"Vad visar en systemgränstavla?",
+answer:"Att man kommer in i ett annat trafikeringssystem."
+},
+
+{
+id:113,
+section:17,
+question:"Var finns systemgränstavlan?",
+answer:"Vid eller strax före gränsen mellan trafikeringssystem."
+},
+
+{
+id:114,
+section:17,
+question:"Var framgår systemgränserna också?",
+answer:"I linjeboken."
+},
+
+{
+id:115,
+section:17,
+question:"Var kan en systemgräns ligga?",
+answer:"Vid en driftplatsgräns, mellan driftplatser eller mot linjen."
+},
+
+/* =========================
+   DEL 18
+========================= */
+
+{
+id:116,
+section:18,
+question:"Vad består en avspärrning av?",
+answer:"Tågklarerardokumentation + spärråtgärder."
+},
+
+{
+id:117,
+section:18,
+question:"Vad är syftet med en avspärrning?",
+answer:"Att förhindra att ett tåg tillåts komma in på en bevakningssträcka eller ett spårområde på en bevakad driftplats."
+},
+
+{
+id:118,
+section:18,
+question:"Vad måste tågklareraren kontrollera innan avspärrning?",
+answer:"Att området är fritt från tåg och andra trafikverksamheter."
+},
+
+{
+id:119,
+section:18,
+question:"Hur kan tågklareraren kontrollera detta?",
+answer:"Bland annat genom tågklarerardokumentation och ställverksindikeringar."
+},
+
+{
+id:120,
+section:18,
+question:"Vad ska hända när arbetet är klart?",
+answer:"Trafikverksamheten ska anmälas avslutad och tågklareraren ska dokumentera detta."
+},
+
+{
+id:121,
+section:18,
+question:"Vem anmäler att skyddet är avslutat?",
+answer:"TSM anmäler till tågklareraren."
+},
+
+{
+id:122,
+section:18,
+question:"När får en avspärrning upphävas?",
+answer:"Först när tågklareraren har säkerställt att allt arbete är avslutat och att orsakerna till avspärrningen är borta."
+},
+
+{
+id:123,
+section:18,
+question:"Vad ska avspärrning förhindra i System H?",
+answer:"Att \"kör\" visas i utfartsblocksignalerna till det avspärrade spåret."
+},
+
+/* =========================
+   DEL 19
+========================= */
+
+{
+id:124,
+section:19,
+question:"Vad måste riskbedömningen ta hänsyn till när maskiner används?",
+answer:"Maskinernas placering, höjd, räckvidd, arbetskorg, armar, verktyg och rörelseområde."
+},
+
+{
+id:125,
+section:19,
+question:"Varför är maskinernas placering viktig?",
+answer:"Den påverkar både personalens säkerhet, sikten och möjligheten att utrymma."
+},
+
+{
+id:126,
+section:19,
+question:"Vad måste man tänka på när flera maskinförare arbetar samtidigt?",
+answer:"Vad varje förare kan se, var maskinerna befinner sig och hur deras rörelser påverkar andra."
+},
+
+{
+id:127,
+section:19,
+question:"Vad är viktigt vid arbete från arbetskorg?",
+answer:"Man ska inte klättra på räcket, använda stege i korgen eller på annat sätt skapa extra höjd genom att klättra."
+},
+
+{
+id:128,
+section:19,
+question:"Varför är tung utrustning ett problem vid utrymning?",
+answer:"Den kan ta för lång tid att flytta och göra det svårt att komma till säker plats snabbt."
+},
+
+{
+id:129,
+section:19,
+question:"Vad ska alltid finnas en plan för?",
+answer:"Hur personalen ska utrymma om en fara uppstår."
+},
+
+{
+id:130,
+section:19,
+question:"Vad ska säkerheten gå före vid utrymning?",
+answer:"Verktyg, material och utrustning."
+},
+
+{
+id:131,
+section:19,
+question:"Varför är sikt viktigt?",
+answer:"Dålig sikt, sol eller andra hinder kan göra det svårare att upptäcka tåg och andra faror."
+},
+
+{
+id:132,
+section:19,
+question:"Vilka väderförhållanden kan påverka säkerheten?",
+answer:"Exempelvis dålig sikt och stark sol."
+},
+
+{
+id:133,
+section:19,
+question:"Vad måste man tänka på när flera spår finns?",
+answer:"Att kunna ha uppsikt över och utrymma från alla relevanta risker och spår."
+},
+
+{
+id:134,
+section:19,
+question:"Vilken annan risk kan ett passerande tåg skapa förutom påkörning?",
+answer:"Kraftigt luftdrag."
+},
+
+/* =========================
+   DEL 20
+========================= */
+
+{
+id:135,
+section:20,
+question:"Vad är syftet med en riskbedömning?",
+answer:"Att identifiera risker och bestämma hur de ska hanteras."
+},
+
+{
+id:136,
+section:20,
+question:"När ska riskbedömningen göras?",
+answer:"Innan arbetet börjar och när förutsättningarna förändras."
+},
+
+{
+id:137,
+section:20,
+question:"Vad händer om förutsättningarna förändras?",
+answer:"STOPP – gör en ny riskbedömning."
+},
+
+{
+id:138,
+section:20,
+question:"Ge exempel på förändrade förutsättningar.",
+answer:"Väder, trafik, el, sikt, personal, maskiner, kommunikation eller arbetsmetod."
+},
+
+{
+id:139,
+section:20,
+question:"Vad är arbetsberedning?",
+answer:"Planering av hur arbetet ska genomföras och hur riskerna ska hanteras."
+},
+
+{
+id:140,
+section:20,
+question:"Vad är den viktiga \"röda tråden\" i arbetet?",
+answer:"Planera → genomföra → följa upp."
+},
+
+{
+id:141,
+section:20,
+question:"Varför är uppföljning viktig?",
+answer:"För att se hur arbetet fungerade, upptäcka brister och kunna förbättra framtida arbete."
+},
+
+/* =========================
+   DEL 21
+========================= */
+
+{
+id:142,
+section:21,
+question:"Vad avgör vilket skydd som ska användas?",
+answer:"Vilka risker och förutsättningar som finns på arbetsplatsen."
+},
+
+{
+id:143,
+section:21,
+question:"Är tågvarning alltid tillräckligt skydd?",
+answer:"Nej."
+},
+
+{
+id:144,
+section:21,
+question:"Vad kan behövas om risken kräver att spåret är helt fritt från trafik?",
+answer:"Avstängt spår/A-skydd."
+},
+
+{
+id:145,
+section:21,
+question:"Vad är viktigt att tänka på när man väljer skydd?",
+answer:"Skyddet måste faktiskt hantera den aktuella risken."
+},
+
+/* =========================
+   DEL 22
+========================= */
+
+{
+id:146,
+section:22,
+question:"Vad är kompetens?",
+answer:"Kunskap + färdighet + förmåga."
+},
+
+{
+id:147,
+section:22,
+question:"Vilka tre saker ska en person vara?",
+answer:"Kompetent + behörig + lämplig."
+},
+
+{
+id:148,
+section:22,
+question:"Vad gör SOS-planeraren?",
+answer:"Planerar skyddet."
+},
+
+{
+id:149,
+section:22,
+question:"Vad gör SOS-ledaren?",
+answer:"Ser till att skyddet fungerar."
+},
+
+{
+id:150,
+section:22,
+question:"Vad gör TSM?",
+answer:"Ansvarar för/utför skyddsåtgärder, bland annat spåravstängning."
+},
+
+{
+id:151,
+section:22,
+question:"Vad gör tågklareraren?",
+answer:"Styr/hanterar trafiken."
+},
+
+{
+id:152,
+section:22,
+question:"Vad betyder OPA?",
+answer:"Olycksplatsansvarig."
+},
+
+{
+id:153,
+section:22,
+question:"Vad betyder A-skydd?",
+answer:"Avstängt spår."
+},
+
+{
+id:154,
+section:22,
+question:"Vad betyder Fail Safe?",
+answer:"Felsäkert."
+},
+
+{
+id:155,
+section:22,
+question:"Vad står H för?",
+answer:"Hinderfrihetskontroll."
+},
+
+{
+id:156,
+section:22,
+question:"Vad står M för?",
+answer:"Manuell."
+},
+
+{
+id:157,
+section:22,
+question:"Vad står S för?",
+answer:"Spärrfärd."
+},
+
+{
+id:158,
+section:22,
+question:"Vad står R för?",
+answer:"Radio."
+},
+
+{
+id:159,
+section:22,
+question:"Vad står E2 för?",
+answer:"ETCS nivå 2."
+},
+
+{
+id:160,
+section:22,
+question:"Vad kännetecknar E3?",
+answer:"ETCS nivå 2 utan hinderfrihetsspårledningar på linjen och med flytande block."
+},
+
+{
+id:161,
+section:22,
+question:"Hur många tåg får finnas på en bevakningssträcka i System M?",
+answer:"Ett."
+},
+
+{
+id:162,
+section:22,
+question:"Hur många tåg får finnas på System S-sträckan?",
+answer:"Ett."
+},
+
+{
+id:163,
+section:22,
+question:"Vilken maxhastighet anges för System S?",
+answer:"40 km/h."
+},
+
+{
+id:164,
+section:22,
+question:"Vad används i System R?",
+answer:"Radio/GSM-R och hyttsignal."
+},
+
+{
+id:165,
+section:22,
+question:"Vad används i E2?",
+answer:"ETCS nivå 2, hinderfrihetsspårledningar och hyttsignal."
+},
+
+{
+id:166,
+section:22,
+question:"Vad saknas på linjen i E3?",
+answer:"Hinderfrihetsspårledningar."
+},
+
+{
+id:167,
+section:22,
+question:"Vad är flytande block?",
+answer:"Att varje tågset utgör sitt eget block och blockgränsen följer tåget."
+},
+
+{
+id:168,
+section:22,
+question:"Vad visar en systemgränstavla?",
+answer:"Att ett annat trafikeringssystem börjar."
+},
+
+{
+id:169,
+section:22,
+question:"Vad består en avspärrning av?",
+answer:"Tågklarerardokumentation + spärråtgärder."
+},
+
+{
+id:170,
+section:22,
+question:"När kan en avspärrning upphävas?",
+answer:"När allt är avslutat, orsaken till avspärrningen är borta och tågklareraren har säkerställt detta."
+}
+
+];
+
+
+/* =========================================================
+   KONTROLL
+========================================================= */
+
+console.log("Antal frågor i banken:", questionBank.length);
+
+if (questionBank.length !== 170) {
+    console.error(
+        "VARNING: Frågebanken innehåller inte exakt 170 frågor!"
+    );
+}
+
+
+/* =========================================================
+   VARIABLER
+========================================================= */
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+let currentMode = "all";
+
+let wrongQuestions = [];
+
+let sessionResults = [];
+
+
+/* =========================================================
+   BLANDA ARRAY
+========================================================= */
+
+function shuffle(array) {
+
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [copy[i], copy[j]] =
+            [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+
+/* =========================================================
+   NORMALISERA TEXT
+========================================================= */
+
+function normalizeText(text) {
+
+    return String(text)
+        .toLowerCase()
+        .replace(/[.!?,:;]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+
+/* =========================================================
+   RÄKNA LIKHET MELLAN ORD
+========================================================= */
+
+function similarityScore(questionText, answerText) {
+
+    const questionWords =
+        normalizeText(questionText)
+            .split(/\s+/)
+            .filter(w => w.length >= 4);
+
+    const answerWords =
+        normalizeText(answerText)
+            .split(/\s+/)
+            .filter(w => w.length >= 4);
+
+    let score = 0;
+
+    for (const qWord of questionWords) {
+
+        for (const aWord of answerWords) {
+
+            if (
+                qWord === aWord
+            ) {
+                score += 5;
+            }
+
+            else if (
+                qWord.includes(aWord) ||
+                aWord.includes(qWord)
+            ) {
+                score += 2;
+            }
+        }
+    }
+
+    return score;
+}
+
+
+/* =========================================================
+   HÄMTA FELALTERNATIV
+========================================================= */
+
+function getDistractors(current) {
+
+    const correct =
+        normalizeText(current.answer);
+
+    /*
+       Börja med samma del.
+       Det gör att svaren oftare handlar om
+       samma ämnesområde.
+    */
+
+    let candidates =
+        questionBank
+            .filter(q =>
+                q.id !== current.id &&
+                q.section === current.section
+            );
+
+
+    /*
+       Om samma del inte innehåller tillräckligt
+       många frågor används hela banken.
+    */
+
+    if (candidates.length < 3) {
+
+        candidates =
+            questionBank.filter(
+                q => q.id !== current.id
+            );
+    }
+
+
+    /*
+       Ta bort svar som är exakt samma som
+       rätt svar.
+    */
+
+    candidates =
+        candidates.filter(q =>
+            normalizeText(q.answer) !== correct
+        );
+
+
+    /*
+       Beräkna hur relevanta alternativen är.
+    */
+
+    const scored =
+        candidates.map(q => ({
+
+            answer: q.answer,
+
+            score:
+                similarityScore(
+                    current.question,
+                    q.answer
+                )
+
+        }));
+
+
+    /*
+       Sortera efter likhet men lägg även in
+       slump så att samma alternativ inte
+       alltid används.
+    */
+
+    scored.sort((a, b) => {
+
+        const difference =
+            b.score - a.score;
+
+        if (difference !== 0) {
+            return difference;
+        }
+
+        return Math.random() - 0.5;
+    });
+
+
+    /*
+       Ta en blandning av de mest relevanta
+       alternativen.
+    */
+
+    let selected =
+        scored
+            .slice(0, 8)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3);
+
+
+    /*
+       Säkerhetskontroll om det saknas alternativ.
+    */
+
+    if (selected.length < 3) {
+
+        const remaining =
+            scored.filter(
+                item =>
+                    !selected.includes(item)
+            );
+
+        selected = [
+            ...selected,
+            ...remaining.slice(
+                0,
+                3 - selected.length
+            )
+        ];
+    }
+
+
+    /*
+       Sista reservlösningen.
+    */
+
+    while (selected.length < 3) {
+
+        selected.push({
+            answer:
+                "Ingen av de övriga angivna uppgifterna gäller för situationen.",
+            score: 0
+        });
+
+    }
+
+
+    return selected.map(
+        item => item.answer
+    );
+}
+
+
+/* =========================================================
+   SKAPA DE FYRA SVARSALTERNATIVEN
+========================================================= */
+
+function createAnswers(questionObject) {
+
+    const correct =
+        questionObject.answer;
+
+    const distractors =
+        getDistractors(questionObject);
+
+
+    const answers = [
+
+        {
+            text: correct,
+            correct: true
+        },
+
+        ...distractors.map(
+            answer => ({
+
+                text: answer,
+                correct:
+                    normalizeText(answer) ===
+                    normalizeText(correct)
+                    ? false
+                    : false
+
+            })
+        )
+
+    ];
+
+
+    /*
+       Ta bort eventuella dubletter.
+    */
+
+    const unique = [];
+
+    const seen = new Set();
+
+    for (const answer of answers) {
+
+        const key =
+            normalizeText(answer.text);
+
+        if (!seen.has(key)) {
+
+            seen.add(key);
+
+            unique.push(answer);
+        }
+    }
+
+
+    /*
+       Om något ändå saknas:
+       fyll med neutrala men felaktiga svar.
+    */
+
+    while (unique.length < 4) {
+
+        const fallback =
+            "Ingen av de övriga svaren beskriver den aktuella regeln.";
+
+        if (
+            !unique.some(
+                a =>
+                    normalizeText(a.text) ===
+                    normalizeText(fallback)
+            )
+        ) {
+
+            unique.push({
+
+                text: fallback,
+
+                correct: false
+
+            });
+
+        } else {
+
+            unique.push({
+
+                text:
+                    "Situationen hanteras endast genom lokala förutsättningar.",
+
+                correct: false
+
+            });
+
+        }
+    }
+
+
+    return shuffle(unique.slice(0, 4));
+}
+
+
+/* =========================================================
+   STARTA ALLA
+========================================================= */
+
+function startAllQuiz() {
+
+    currentMode = "all";
+
+    questions =
+        shuffle(questionBank);
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    answered = false;
+
+    wrongQuestions = [];
+
+    sessionResults = [];
+
+    showQuizCard();
+
+    showQuestion();
+
+}
+
+
+/* =========================================================
+   STARTA FELFRÅGOR
+========================================================= */
+
+function startWrongQuiz() {
+
+    if (
+        wrongQuestions.length === 0
+    ) {
+
+        alert(
+            "Du har inga felaktiga frågor att göra om!"
+        );
+
+        return;
+    }
+
+
+    currentMode = "wrong";
+
+    questions =
+        shuffle([...wrongQuestions]);
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    answered = false;
+
+    sessionResults = [];
+
+    showQuizCard();
+
+    showQuestion();
+
+}
+
+
+/* =========================================================
+   VISA QUIZ
+========================================================= */
+
+function showQuizCard() {
+
+    document
+        .getElementById("quizCard")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("resultCard")
+        .classList.add("hidden");
+
+
+    const modeInfo =
+        document.getElementById("modeInfo");
+
+
+    if (
+        currentMode === "wrong"
+    ) {
+
+        modeInfo.textContent =
+            `🔁 Du tränar nu på ${questions.length} frågor du tidigare hade fel på.`;
+
+        modeInfo.classList.remove(
+            "hidden"
+        );
+
+    }
+
+    else {
+
+        modeInfo.classList.add(
+            "hidden"
+        );
+
+    }
+}
+
+
+/* =========================================================
+   VISA FRÅGA
+========================================================= */
+
+function showQuestion() {
+
+    answered = false;
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    document
+        .getElementById("questionNumber")
+        .textContent =
+        `Fråga ${currentQuestion + 1} / ${questions.length}`;
+
+
+    document
+        .getElementById("scoreText")
+        .textContent =
+        `Rätt: ${score}`;
+
+
+    const progress =
+        (
+            currentQuestion /
+            questions.length
+        ) * 100;
+
+
+    document
+        .getElementById("progress")
+        .style.width =
+        `${progress}%`;
+
+
+    document
+        .getElementById("question")
+        .textContent =
+        q.question;
+
+
+    const answers =
+        createAnswers(q);
+
+
+    const container =
+        document.getElementById("answers");
+
+
+    container.innerHTML = "";
+
+
+    answers.forEach(answer => {
+
+        const button =
+            document.createElement("button");
+
+
+        button.className =
+            "answer";
+
+
+        button.textContent =
+            answer.text;
+
+
+        button.onclick = () => {
+
+            selectAnswer(
+                button,
+                answer.correct,
+                q.answer
+            );
+
+        };
+
+
+        container.appendChild(
+            button
+        );
+
+    });
+
+
+    document
+        .getElementById("feedback")
+        .textContent = "";
+
+
+    document
+        .getElementById("feedback")
+        .className =
+        "feedback";
+
+
+    document
+        .getElementById("nextButton")
+        .classList.add(
+            "hidden"
+        );
+}
+
+
+/* =========================================================
+   SVARA
+========================================================= */
+
+function selectAnswer(
+    button,
+    correct,
+    correctAnswer
+) {
+
+    if (answered) return;
+
+
+    answered = true;
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".answer"
+        );
+
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+
+        if (
+            normalizeText(
+                btn.textContent
+            ) ===
+            normalizeText(
+                correctAnswer
+            )
+        ) {
+
+            btn.classList.add(
+                "reveal-correct"
+            );
+
+        }
+
+    });
+
+
+    const feedback =
+        document.getElementById(
+            "feedback"
+        );
+
+
+    const questionObject =
+        questions[currentQuestion];
+
+
+    const result = {
+
+        question:
+            questionObject.question,
+
+        selected:
+            button.textContent,
+
+        correctAnswer:
+            correctAnswer,
+
+        correct:
+            correct
+
+    };
+
+
+    sessionResults.push(
+        result
+    );
+
+
+    if (correct) {
+
+        score++;
+
+
+        button.classList.remove(
+            "reveal-correct"
+        );
+
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        feedback.textContent =
+            "✅ Rätt svar!";
+
+
+        feedback.classList.add(
+            "correct-text"
+        );
+
+
+        /*
+           Om frågan tidigare var fel:
+           ta bort den från fel-listan.
+        */
+
+        wrongQuestions =
+            wrongQuestions.filter(
+                q =>
+                    q.id !==
+                    questionObject.id
+            );
+
+    }
+
+    else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        feedback.textContent =
+            `❌ Fel! Rätt svar är: ${correctAnswer}`;
+
+
+        feedback.classList.add(
+            "wrong-text"
+        );
+
+
+        const alreadyWrong =
+            wrongQuestions.some(
+                q =>
+                    q.id ===
+                    questionObject.id
+            );
+
+
+        if (!alreadyWrong) {
+
+            wrongQuestions.push(
+                questionObject
+            );
+
+        }
+
+    }
+
+
+    document
+        .getElementById("scoreText")
+        .textContent =
+        `Rätt: ${score}`;
+
+
+    document
+        .getElementById("nextButton")
+        .classList.remove(
+            "hidden"
+        );
+}
+
+
+/* =========================================================
+   NÄSTA FRÅGA
+========================================================= */
+
+document
+    .getElementById("nextButton")
+    .onclick = function() {
+
+        currentQuestion++;
+
+
+        if (
+            currentQuestion >=
+            questions.length
+        ) {
+
+            showResults();
+
+        }
+
+        else {
+
+            showQuestion();
+
+        }
+
+    };
+
+
+/* =========================================================
+   VISA RESULTAT
+========================================================= */
+
+function showResults() {
+
+    document
+        .getElementById("quizCard")
+        .classList.add(
+            "hidden"
+        );
+
+
+    document
+        .getElementById("resultCard")
+        .classList.remove(
+            "hidden"
+        );
+
+
+    const total =
+        questions.length;
+
+
+    const percentage =
+        total === 0
+            ? 0
+            : Math.round(
+                (score / total) * 100
+            );
+
+
+    document
+        .getElementById("finalScore")
+        .textContent =
+        `${score} / ${total}`;
+
+
+    document
+        .getElementById("finalPercentage")
+        .textContent =
+        `${percentage}% rätt`;
+
+
+    document
+        .getElementById("correctCount")
+        .textContent =
+        score;
+
+
+    document
+        .getElementById("wrongCount")
+        .textContent =
+        total - score;
+
+
+    document
+        .getElementById("totalCount")
+        .textContent =
+        total;
+
+
+    let message;
+
+
+    if (
+        percentage === 100
+    ) {
+
+        message =
+            "🏆 Perfekt! Du hade rätt på alla frågor.";
+
+    }
+
+    else if (
+        percentage >= 90
+    ) {
+
+        message =
+            "🔥 Grymt! Bara några få frågor kvar att nöta.";
+
+    }
+
+    else if (
+        percentage >= 75
+    ) {
+
+        message =
+            "💪 Bra jobbat! Repetera frågorna du missade.";
+
+    }
+
+    else if (
+        percentage >= 60
+    ) {
+
+        message =
+            "👍 Bra början. Fortsätt träna på de frågor du hade fel på.";
+
+    }
+
+    else {
+
+        message =
+            "📚 Repetera materialet och försök igen.";
+
+    }
+
+
+    document
+        .getElementById("resultMessage")
+        .textContent =
+        message;
+
+
+    /*
+       Visa färdig-rutan endast när man
+       klarat hela banken utan kvarvarande
+       felaktiga frågor.
+    */
+
+    if (
+        wrongQuestions.length === 0 &&
+        currentMode === "all"
+    ) {
+
+        document
+            .getElementById("finishedBox")
+            .classList.remove(
+                "hidden"
+            );
+
+    }
+
+    else {
+
+        document
+            .getElementById("finishedBox")
+            .classList.add(
+                "hidden"
+            );
+
+    }
+
+
+    const retryButton =
+        document.getElementById(
+            "retryWrongButton"
+        );
+
+
+    if (
+        wrongQuestions.length > 0
+    ) {
+
+        retryButton.classList.remove(
+            "hidden"
+        );
+
+
+        retryButton.textContent =
+            `🔁 Gör om ${wrongQuestions.length} felaktiga frågor`;
+
+    }
+
+    else {
+
+        retryButton.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    renderResultList();
+
+}
+
+
+/* =========================================================
+   RESULTATLISTA
+========================================================= */
+
+function renderResultList() {
+
+    const resultList =
+        document.getElementById(
+            "resultList"
+        );
+
+
+    resultList.innerHTML = "";
+
+
+    sessionResults.forEach(
+        (result, index) => {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                `result-item ${
+                    result.correct
+                        ? "correct-result"
+                        : "wrong-result"
+                }`;
+
+
+            item.innerHTML = `
+
+                <div class="result-question">
+                    ${index + 1}. ${escapeHTML(result.question)}
+                </div>
+
+                <div class="your-answer">
+                    Ditt svar:
+                    ${escapeHTML(result.selected)}
+                </div>
+
+                ${
+                    result.correct
+
+                    ? `
+
+                        <div class="correct-answer">
+                            ✅ Rätt
+                        </div>
+
+                    `
+
+                    : `
+
+                        <div class="correct-answer">
+                            Rätt svar:
+                            ${escapeHTML(result.correctAnswer)}
+                        </div>
+
+                    `
+                }
+
+            `;
+
+
+            resultList.appendChild(
+                item
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SKYDDA HTML
+========================================================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =========================================================
+   GÖR OM FELAKTIGA
+========================================================= */
+
+document
+    .getElementById(
+        "retryWrongButton"
+    )
+    .onclick = function() {
+
+        startWrongQuiz();
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    };
+
+
+/* =========================================================
+   GÖR OM ALLA
+========================================================= */
+
+document
+    .getElementById(
+        "allQuestionsButton"
+    )
+    .onclick = function() {
+
+        startAllQuiz();
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    };
+
+
+/* =========================================================
+   START
+========================================================= */
+
+startAllQuiz();
+
+</script>
+
+</body>
+</html>

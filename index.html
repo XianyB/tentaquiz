@@ -1,238 +1,240 @@
+
 <!DOCTYPE html>
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Järnvägsteknik – Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTJ markerad text</title>
+
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #101318;
-  --panel: #1b2029;
-  --panel2: #242b36;
-  --text: #f3f5f7;
-  --muted: #aeb8c5;
-  --accent: #f0a04b;
-  --green: #2e9d69;
-  --red: #c94b4b;
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
+
 body {
-  margin: 0; min-height: 100vh; padding: 24px 14px;
-  background: var(--bg); color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 30px 15px;
+  background: #11151b;
+  color: #e8edf3;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
 }
-main { width: min(900px, 100%); margin: 0 auto; }
-header { text-align: center; margin: 10px 0 24px; }
-h1 { margin: 0 0 8px; color: var(--accent); font-size: clamp(26px, 5vw, 38px); }
-.subtitle { color: var(--muted); }
-.topline { display:flex; justify-content:space-between; gap:12px; color:var(--muted); margin-bottom:10px; }
-.track { height:8px; background:#303744; border-radius:20px; overflow:hidden; margin-bottom:18px; }
-.track > div { height:100%; width:0; background:var(--accent); transition:width .2s; }
-.card { background:var(--panel); border:1px solid #303744; border-radius:16px; padding:clamp(18px, 4vw, 30px); box-shadow:0 12px 35px #0005; }
-.category { color:var(--accent); font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px; }
-.question { font-size:clamp(19px, 3vw, 25px); line-height:1.4; margin:0 0 22px; }
-.answers { display:grid; gap:11px; }
-.answer {
-  width:100%; text-align:left; color:var(--text); background:var(--panel2);
-  border:1px solid #3a4554; border-radius:11px; padding:15px 16px;
-  font-size:16px; line-height:1.4; cursor:pointer; transition:.15s;
+
+main {
+  max-width: 950px;
+  margin: auto;
 }
-.answer:hover:not(:disabled) { border-color:var(--accent); transform:translateY(-1px); }
-.answer:disabled { cursor:default; opacity:1; }
-.answer.correct { border-color:var(--green); background:#173b2d; }
-.answer.wrong { border-color:var(--red); background:#452323; }
-.feedback { min-height:28px; margin:18px 0 8px; font-weight:bold; }
-.feedback.good { color:#6bd49d; }
-.feedback.bad { color:#ff8585; }
-.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-button.action {
-  border:0; border-radius:9px; padding:12px 18px; font-weight:bold;
-  font-size:15px; cursor:pointer; background:var(--accent); color:#171717;
+
+h1 {
+  color: #8bd49a;
+  border-bottom: 2px solid #8bd49a;
+  padding-bottom: 15px;
 }
-button.secondary { background:#394352; color:var(--text); }
-button:disabled { opacity:.45; cursor:not-allowed; }
-.hidden { display:none !important; }
-.result { text-align:center; }
-.result h2 { color:var(--accent); }
-.small { color:var(--muted); font-size:13px; line-height:1.5; }
-@media (max-width:560px) {
-  body { padding:14px 10px; }
-  .topline { font-size:13px; }
-  .answer { padding:13px; font-size:15px; }
+
+h2 {
+  color: #8bd49a;
+  margin-top: 35px;
+  border-bottom: 1px solid #39434d;
+  padding-bottom: 8px;
+}
+
+.intro {
+  color: #aab5c1;
+  margin-bottom: 30px;
+}
+
+.term {
+  background: #1b222b;
+  border-left: 4px solid #65bd7c;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 5px;
+}
+
+.term strong {
+  color: #8bd49a;
+}
+
+.term p {
+  margin: 5px 0 0;
+}
+
+ul {
+  margin-top: 5px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  background: #65bd7c;
+  color: #101710;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.back:hover {
+  background: #8bd49a;
 }
 </style>
 </head>
+
 <body>
 <main>
-<header>
-  <h1>Järnvägsteknik – Quiz</h1>
-  <div class="subtitle">53 frågor • Spårledningar, skyddsjordning och växeldriv</div>
-</header>
 
-<section class="card" id="quizCard">
-  <div class="topline">
-    <span id="counter">Fråga 1 av 53</span>
-    <span id="score">Rätt: 0</span>
-  </div>
-  <div class="track"><div id="progress"></div></div>
-  <div class="category" id="category"></div>
-  <h2 class="question" id="question"></h2>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="actions">
-    <button class="action" id="nextBtn" disabled>Nästa fråga</button>
-    <button class="action secondary" id="restartBtn">Börja om</button>
-  </div>
-</section>
+<a class="back" href="javascript:history.back()">← Tillbaka</a>
 
-<section class="card result hidden" id="resultCard">
-  <h2>Quiz klart!</h2>
-  <p id="resultText"></p>
-  <button class="action" id="againBtn">Gör om quizet</button>
-</section>
-<p class="small">
-  Obs: Fråga 11 och 12 hänvisar till bilder som behöver läggas till om de ska användas som bildfrågor.
-  Svar och felsvar är baserade på det inskickade studiematerialet. Kontrollera tekniska värden mot aktuellt
-  Trafikverksunderlag innan materialet används som facit.
+<h1>TTJ markerad text</h1>
+<p class="intro">
+Utdrag ur Trafikbestämmelser för järnväg – Modul 1 Termer
 </p>
+
+<h2>PDF-sida 7</h2>
+
+<div class="term"><strong>banan</strong><p>Hela spåranläggningen, inklusive banunderbyggnad, banöverbyggnad, kontaktledningsanläggningar och signalanläggningar. Banan indelas i linjen och driftplatser.</p></div>
+<div class="term"><strong>linjen</strong><p>Banan utanför driftplatsernas gränser.</p></div>
+<div class="term"><strong>driftplats</strong><p>Ett från linjen avgränsat område av banan som kan övervakas av tågklarerare mer detaljerat än vad som krävs för linjen.</p></div>
+<div class="term"><strong>driftplatsgräns</strong><p>Gräns mellan en driftplats och linjen. Kan även utgöra gränsen mellan två driftplatser som gränsar direkt till varandra. Driftplatsgränsen mot linjen går omedelbart utanför infartssignalen eller motsvarande signaltavla.</p></div>
+<div class="term"><strong>linjeplats</strong><p>Plats på linjen med minst en växel eller rörlig bro i huvudspåret. En linjeplats kan även vara avsedd för av- och påstigning. I system S finns linjeplatser utan huvudspår, där huvudspåret övergår i sidospår vid linjeplatsens gräns och där alla växlar finns innanför gränsen.</p></div>
+
+<h2>PDF-sida 8</h2>
+
+<div class="term"><strong>blocksträcka</strong><p>Del av huvudspåret på linjen i system H, E2, E3 och R som begränsas av två på varandra följande huvudsignaler eller signalpunktstavlor. När en blocksträcka börjar vid en utfartsblocksignal eller utfartstavla som är placerad innanför driftplatsgränsen, omfattar blocksträckan en del av huvudspåret på driftplatsen. Indelningen i blocksträckor kan vara olika i linjens olika riktningar.</p></div>
+<div class="term"><strong>huvudspår</strong><p>Spår som är avsett för säkrad rörelse.</p></div>
+<div class="term"><strong>sidospår</strong><p>Annat spår än huvudspår.</p></div>
+<div class="term"><strong>normalhuvudspåret</strong><p>Det huvudspår på en driftplats som från driftplatsgränsen leder genom växlar i normalläge. Vid en obevakad driftplats är det normalhuvudspåret som används vid säkrad rörelse.</p></div>
+<div class="term"><strong>avvikande huvudspår</strong><p>Annat huvudspår på en driftplats än normalhuvudspåret.</p></div>
+<div class="term"><strong>enkelspår</strong><p>Sträcka med endast ett huvudspår på linjen mellan två angränsande driftplatser.</p></div>
+<div class="term"><strong>dubbelspår</strong><p>Sträcka med två huvudspår på linjen mellan två angränsande driftplatser.</p></div>
+<div class="term"><strong>nedspåret</strong><p>Det vänstra spåret i den riktning på linjen i vilken tåg med udda nummer går vid dubbelspår.</p></div>
+<div class="term"><strong>uppspåret</strong><p>Det vänstra spåret i den riktning på linjen i vilken tåg med jämna nummer går vid dubbelspår.</p></div>
+<div class="term"><strong>flerspår</strong><p>Sträcka med tre eller flera huvudspår på linjen mellan två angränsande driftplatser.</p></div>
+<div class="term"><strong>första nedspåret, andra nedspåret, första uppspåret, andra uppspåret o.s.v.</strong><p>Beteckningar för huvudspåren på flerspår enligt definition i linjeboken.</p></div>
+
+<h2>PDF-sida 9</h2>
+
+<div class="term"><strong>växel</strong><p>Anordning som gör det möjligt att framföra spårfordon från ett spår till ett annat. Vardera änden med växeltungor i en korsningsväxel betraktas som en egen växel.</p></div>
+<div class="term"><strong>skyddsväxel</strong><p>Växel som i skyddande läge hindrar spårfordon från att komma in i ett visst spår.</p></div>
+<div class="term"><strong>motväxel</strong><p>Växel betraktad i den riktning där ett spår förgrenar sig i två spår.</p></div>
+<div class="term"><strong>medväxel</strong><p>Växel betraktad i den riktning där två spår leder samman i ett spår.</p></div>
+<div class="term"><strong>högerläge</strong><p>Läge för en växel, när den i motväxelriktningen leder ett spårfordon till det högra spåret.</p></div>
+<div class="term"><strong>vänsterläge</strong><p>Läge för en växel, när den i motväxelriktningen leder ett spårfordon till det vänstra spåret.</p></div>
+<div class="term"><strong>spårspärr</strong><p>Anordning som med en kloss på rälen förhindrar rörelse förbi platsen.</p></div>
+<div class="term"><strong>påläge</strong><p>Läge för en spårspärr, när spårspärrklossen ligger på rälen.</p></div>
+<div class="term"><strong>avläge</strong><p>Läge för en spårspärr, när spårspärrklossen ligger vid sidan av rälen.</p></div>
+<div class="term"><strong>hinderfrihetspunkt</strong><p>Den punkt där hinderfrihet råder vid en växel eller spårkorsning. Anger hur nära växeln eller spårkorsningen ett spårfordon får finnas utan att inkräkta på det fria rummet för det anslutande eller korsande spåret.</p></div>
+<div class="term"><strong>växel som sluter</strong><p>Växel vars anliggande tunga sluter väl mot sin stödräl och vars frånliggande tunga ligger på tillräckligt avstånd från sin stödräl. För en växel som har rörlig korsningsspets krävs också att denna befinner sig i farbart läge.</p></div>
+
+<h2>PDF-sida 10</h2>
+
+<div class="term"><strong>låst växel</strong><p>Växel som uppfyller något av följande:</p>
+<ul>
+<li>Ingår i en låst normal tågväg, särskild tågväg eller växlingsväg.</li>
+<li>Är i kontroll och är spärrad.</li>
+<li>Är låst med en låsanordning i signalanläggningen eller med ett kontrollås.</li>
+<li>Sluter och är säkrad med en låst växelklove eller ett hänglås.</li>
+</ul></div>
+<div class="term"><strong>låst spårspärr</strong><p>Spårspärr som uppfyller något av följande:</p>
+<ul>
+<li>Ingår i en låst normal tågväg, särskild tågväg eller växlingsväg.</li>
+<li>Är låst med en låsanordning i signalanläggningen eller med ett kontrollås.</li>
+</ul></div>
+<div class="term"><strong>växel i kontroll</strong><p>Växel som sluter och vars läge bekräftas av signalanläggningen.</p></div>
+<div class="term"><strong>spårspärr i kontroll</strong><p>Spårspärr som ligger i rätt läge och vars läge bekräftas av signalanläggningen.</p></div>
+<div class="term"><strong>rörlig bro i kontroll</strong><p>Rörlig bro som medger järnvägstrafik och vars läge bekräftas av signalanläggningen.</p></div>
+<div class="term"><strong>lokalfrigiven växel</strong><p>Lokalt omläggbar växel som för tillfället kan läggas om på plats.</p></div>
+<div class="term"><strong>lokalfrigiven spårspärr</strong><p>Lokalt omläggbar spårspärr som för tillfället kan läggas om på plats.</p></div>
+<div class="term"><strong>K16-lås</strong><p>Lås för växlar på linjeplatser och obevakade driftplatser i system M.</p></div>
+
+<h2>PDF-sida 11</h2>
+
+<div class="term"><strong>kontrollbekräftad växel</strong><p>Växel vars rätta läge och låsning bekräftas för föraren genom ”kör” i en huvudsignal (eller motsvarande ATC-besked) eller tekniskt körbesked.</p></div>
+<div class="term"><strong>hinderfrihetsspårledning</strong><p>Spårledning som kontrollerar om ett visst spåravsnitt är fritt från storfordon.</p></div>
+<div class="term"><strong>signalställverk</strong><p>Signalanläggning i system E2 och E3 samt för en driftplats i system H eller system M. Signalställverket kontrollerar bl.a. växlar, huvudsignaler och tågvägar.</p></div>
+<div class="term"><strong>linjeblockering</strong><p>Signalanläggning för linjen i system H. Är baserad på hinderfrihetsspårledningar.</p></div>
+<div class="term"><strong>vägskyddsanläggning</strong><p>Signalanläggning, avsedd att skydda trafiken vid en plankorsning.</p></div>
+<div class="term"><strong>FK-låda</strong><p>Särskild frånkopplingsanordning för vägskyddsanläggningar.</p></div>
+<div class="term"><strong>signalpunkt</strong><p>Punkt som avgränsar signalsträckor i system E2 och E3 och som utmärks med en signalpunktstavla eller huvudsignal. Kan vara en infartssignalpunkt, mellansignalpunkt, utfartssignalpunkt eller linjesignalpunkt.</p></div>
+
+<h2>PDF-sida 12</h2>
+
+<div class="term"><strong>yttre signalering</strong><p>Signaler som finns utefter banan.</p></div>
+<div class="term"><strong>ljussignal</strong><p>Signalinrättning som visar signal med ett eller flera ljussken.</p></div>
+
+<h2>PDF-sida 13</h2>
+
+<div class="term"><strong>signalbild</strong><p>Utseendet av ett visst signalbesked från en signalinrättning och det namn på denna som anges i trafikbestämmelserna.</p></div>
+<div class="term"><strong>signaltavla</strong><p>Yttre signalmedel med oföränderligt utseende och som därmed kan ge endast ett signalbudskap. Består av en skylt eller en kombination av skyltar.</p></div>
+<div class="term"><strong>tavla</strong><p>Kortform för signaltavla.</p></div>
+
+<h2>PDF-sida 15</h2>
+
+<div class="term"><strong>tågskyddssystem</strong><p>Tekniskt system för övervakning och presentation av signal- och hastighetsbesked. Utgörs av ban- och ombordutrustning för systemet ATC eller systemet ETCS.</p></div>
+<div class="term"><strong>ATC-område</strong><p>Område där vissa signalinrättningar och signaltavlor på huvudspår är utrustade med baliser för ATC.</p></div>
+<div class="term"><strong>område utan ATC</strong><p>Område i andra trafikeringssystem än E2 och E3 som inte är ATC-område.</p></div>
+<div class="term"><strong>balis</strong><p>Enhet som ligger i spåret och som vid förfrågan sänder information till passerande spårfordon.</p></div>
+<div class="term"><strong>balisgrupp</strong><p>Grupp om två eller flera baliser.</p></div>
+<div class="term"><strong>repeterbaliser</strong><p>Balisgrupp avsedd att uppdatera redan tidigare lämnad ATC-information (försignaleringsinformation).</p></div>
+<div class="term"><strong>ATC-information</strong><p>Information som lämnas från en balisgrupp till ett tillslaget tågskyddssystem.</p></div>
+
+<h2>PDF-sida 16</h2>
+
+<div class="term"><strong>förarpanel</strong><p>Panel i förarhytten på spårfordon som lämnar information samt möjliggör inställning av tågdata i tågskyddssystemet.</p></div>
+<div class="term"><strong>förindikator</strong><p>Indikator på förarpanelen i ombordutrustning för ATC eller ETCS-STM. Kan visa ATC-besked.</p></div>
+<div class="term"><strong>huvudindikator</strong><p>Indikator på förarpanelen i ombordutrustning för ATC eller ETCS-STM. Kan visa ATC-besked.</p></div>
+
+<h2>PDF-sida 17</h2>
+
+<div class="term"><strong>40-övervakning</strong><p>Övervakning av bromsningen efter mottagen ATC-information eller ETCS-information ”vänta stopp” (eller motsvarande), när frisläppningshastigheten är angiven hastighetsnivå i km/tim.</p></div>
+<div class="term"><strong>10-övervakning</strong><p>Övervakning av bromsningen efter mottagen ATC-information eller ETCS-information ”vänta stopp” (eller motsvarande), när frisläppningshastigheten är angiven hastighetsnivå i km/tim.</p></div>
+
+<h2>PDF-sida 18</h2>
+
+<div class="term"><strong>balisinformationsfel</strong><p>Fel i överföringen av ATC-information. Leder till balisfelslarm i förarpanelen.</p></div>
+<div class="term"><strong>balisöverensstämmelsefel</strong><p>Fel som innebär att ATC-information ”stopp” lämnas vid en signal som visar ”kör” eller att ATC-information ”vänta stopp” lämnas vid en signal som visar ”vänta kör”.</p></div>
+<div class="term"><strong>balisfel</strong><p>Gemensam term för balisinformationsfel, balisöverensstämmelsefel och balisläsningsfel.</p></div>
+<div class="term"><strong>plankorsning</strong><p>Korsning i samma plan mellan spår på egen banvall och en väg.</p></div>
+
+<h2>PDF-sida 19</h2>
+
+<div class="term"><strong>linjebok</strong><p>Sammanställning av uppgifter om allmänna trafikförutsättningar, lutningar samt en linjebeskrivning som beskriver banans indelning, banans största tillåtna hastighet, vissa signalers och tavlors placering med mera.</p></div>
+
+<h2>PDF-sida 24</h2>
+
+<div class="term"><strong>tågklarerare</strong><p>Person som övervakar och leder trafikverksamheterna på huvudspår och särskilt angivna sidospår.</p></div>
+
+<h2>PDF-sida 26</h2>
+
+<div class="term"><strong>system E2</strong><p>Trafikeringssystem som baseras på att linjen och driftplatserna övervakas med signalställverk och radioblockcentral med hjälp av nivå 2 av systemet ETCS. Driftplatserna är bevakade.</p></div>
+<div class="term"><strong>system H</strong><p>Trafikeringssystem som baseras på att det finns fullständiga signalställverk på driftplatserna och linjeblockering på linjen. Driftplatserna är antingen bevakade eller stängda.</p></div>
+<div class="term"><strong>system M</strong><p>Trafikeringssystem som baseras på att linjen övervakas av två tågklarerare utan hjälp av linjeblockering eller radioblockering. Driftplatserna kan övervakas med manuella metoder med stöd av enkelt signalställverk men kan också ha fullständiga signalställverk. Det kan förekomma att driftplatser är obevakade, bevakade eller stängda.</p></div>
+
+<h2>PDF-sida 27</h2>
+
+<div class="term"><strong>system S</strong><p>Trafikeringssystem som baseras på att linjen övervakas med manuella metoder av endast en tågklarerare. Inga driftplatser förekommer men däremot linjeplatser utan huvudspår. Dessa linjeplatsers gränser är markerade med tavlor. Innanför dessa tavlor är samtliga spår sidospår. Linjen i övrigt har huvudspår, även förbi andra linjeplatser. Inga tågfärder kan förekomma i system S utan alla rörelser på linjen ska ske som spärrfärd.</p></div>
+
+<h2>PDF-sida 29</h2>
+
+<div class="term"><strong>banans största tillåtna hastighet</strong><p>Den högsta hastighet som är tillåten på ett visst spåravsnitt. Anges i linjeboken. För sidospår är banans största tillåtna hastighet 30 km/tim, om inte annat anges av infrastrukturförvaltaren.</p></div>
+
+<h2>PDF-sida 30</h2>
+
+<div class="term"><strong>trafikverksamhet</strong><p>Verksamhet som innebär att banan disponeras för framförande av spårfordon eller för ett ändamål som förhindrar eller inskränker rörelser med spårfordon. Trafikverksamheterna är växling, tågfärd, spärrfärd, A-skydd, E-skydd, L-skydd, D-skydd och S-skydd.</p></div>
+<div class="term"><strong>färd</strong><p>Sammanfattande benämning för trafikverksamheterna växling, tågfärd och spärrfärd.</p></div>
+<div class="term"><strong>skyddsform</strong><p>Sammanfattande benämning för trafikverksamheterna A-skydd, E-skydd, L-skydd, D-skydd och S-skydd.</p></div>
+<div class="term"><strong>växling</strong><p>Trafikverksamhet för att förflytta spårfordon på sidospår, på huvudspår på en bevakad driftplats, omedelbart utanför en bevakad driftplats i samband med växling där, eller på huvudspår på linjen eller obevakad driftplats under vissa förutsättningar.</p></div>
+<div class="term"><strong>tågfärd</strong><p>Trafikverksamhet för att framföra storfordon från en driftplats eller driftplatsdel till någon annan driftplats eller driftplatsdel.</p></div>
+<div class="term"><strong>tåg</strong><p>Kortform för tågfärd. Termen tåg är också kortform för tågsätt. Termen tåg får bara användas om det inte finns risk för missförstånd.</p></div>
+
+<h2>PDF-sida 31</h2>
+
+<div class="term"><strong>spärrfärd</strong><p>Trafikverksamhet för rörelser med spårfordon i valfri riktning på en avspärrad bevakningssträcka. I spärrfärden ingår också spärrfärdssättets utfart från och infart till angränsande driftplatser.</p></div>
+<div class="term"><strong>A-skydd</strong><p>Trafikverksamhet för att förhindra eller begränsa rörelser med spårfordon inom ett bestämt område.</p></div>
+<div class="term"><strong>E-skydd</strong><p>Trafikverksamhet på huvudspår till skydd mot att spårfordon med uppfälld strömavtagare leder spänning till en kontaktledningssektion där arbete pågår.</p></div>
+<div class="term"><strong>L-skydd</strong><p>Trafikverksamhet för att förhindra eller begränsa rörelser med spårfordon på ett område på en bevakningssträcka, i de fall endast lätta arbetsredskap används.</p></div>
+<div class="term"><strong>vägvakt</strong><p>Den som bevakar en plankorsning eller tillfälligt manövrerar en vägskyddsanläggning.</p></div>
+
 </main>
-
-<script>
-const questions = [
-{c:"Spårledningar",q:"Vilken area ska jordledare för signaltekniska ytterobjekt ha?",a:"50 mm²",w:["35 mm²","70 mm²"]},
-{c:"Spårledningar",q:"Till vilken räl ska jordledaren anslutas?",a:"S-rälen",w:["I-rälen","Båda rälerna"]},
-{c:"Spårledningar",q:"Varför måste I- och S-räler som ligger på betongsliprar isoleras från dessa?",a:"Det finns armeringsjärn i betongsliprar.",w:["Betongen leder inte elektricitet tillräckligt bra.","För att minska vibrationer från tågen."]},
-{c:"Spårledningar",q:"Vad är maxlängden på en spårledning som har matningen mellan upptagen?",a:"2500 m",w:["1800 m","3000 m"]},
-{c:"Spårledningar",q:"Vad är maxlängden mellan en matning och ett upptag på en spårledning?",a:"1800 m",w:["1500 m","2500 m"]},
-{c:"Spårledningar",q:"Hur höga spänningar kan uppstå vid jordmagnetiska störningar?",a:"Upp till 7 V/km",w:["Upp till 3 V/km","Upp till 12 V/km"]},
-{c:"Spårledningar",q:"Hur skyddas reläspolen från de störströmmar som kan förekomma?",a:"Med hjälp av drosslar och parallellmotståndet.",w:["Med säkringar och jordfelsbrytare.","Med transformatorer och kondensatorer."]},
-{c:"Spårledningar",q:"Vad menas med banströmmen och var kommer den ifrån?",a:"Banströmmar är returströmmen från elloken.",w:["Ström från signalanläggningens transformator.","Ström från spårledningens matningsände."]},
-{c:"Spårledningar",q:"Vilken impedans vid 16⅔ Hz har följande komponenter?",a:"Reläspolen: 800 ohm; drosseln i matningsänden: 125 ohm; drosseln i upptagsänden: 500 ohm; parallellmotståndet: 15 ohm.",w:["Reläspolen: 500 ohm; matningsdrosseln: 800 ohm; upptagsdrosseln: 125 ohm; parallellmotståndet: 50 ohm.","Reläspolen: 125 ohm; matningsdrosseln: 500 ohm; upptagsdrosseln: 800 ohm; parallellmotståndet: 15 ohm."]},
-{c:"Spårledningar",q:"Hur bygger man en spårledning så att den inte ska påverkas av jordmagnetiska störningar?",a:"Två drosslar i serie, justerbart motstånd i serie och parallellt, permapolariserat relä och ytterligare en likadan uppbyggnad.",w:["Två transformatorer i serie, ett fast motstånd och två vanliga reläer.","En drossel, två säkringar, ett likriktarrelä och ett jordmotstånd."]},
-{c:"Spårledningar",q:"Är spårledningen i bilden ovanför belagd?",a:"Nej.",w:["Ja, den är belagd.","Den är urkopplad."]},
-{c:"Spårledningar",q:"Vilket konstruktionsfel finns i bilden ovan?",a:"Isolförskjutning.",w:["Kortslutning mellan rälerna.","Felaktig drosselanslutning."]},
-{c:"Spårledningar",q:"Hur stort får felet maximalt vara?",a:"3 m",w:["5 m","1 m"]},
-{c:"Spårledningar",q:"Vad kallas fenomenet?",a:"Överlappningsfel.",w:["Isolationsfel.","Shuntningsfel."]},
-{c:"Spårledningar",q:"I en växelspårledning med växelvärme, hur skyddas spårledningskomponenterna?",a:"Drossel, parallellmotstånd och ett motstånd parallellt över likriktaren.",w:["En säkring, en transformator och ett jordmotstånd.","Två likriktare och en extra reläspole."]},
-{c:"Spårledningar",q:"Hur identifierar man en I/S-räl?",a:"På I-rälen ser du tydligt vilken det är eftersom symbolen pekar mot I-rälen.",w:["Symbolen pekar mot S-rälen.","I- och S-rälen har alltid olika färgmarkering."]},
-{c:"Spårledningar",q:"Vilka arbetsredskap används vid fallshunts- och dragshuntskontroll av en spårledning?",a:"Variabel shuntresistor, voltmeter, amperemeter, alternativt ”Hulda” isolerade handverktyg.",w:["Isolationstestare, fasföljdsmätare och jordspett.","Tångamperemeter, megohmmeter och frekvensmätare."]},
-{c:"Spårledningar",q:"Vilket värde får inte spårspänningen understiga vid fallshuntskontroll?",a:"Ej under 2 V i spåret.",w:["1 V i spåret.","4 V i spåret."]},
-{c:"Spårledningar",q:"Vad ska man göra om spårspänningen är för låg vid fallshuntskontroll?",a:"Öka resistansen på seriemotståndet.",w:["Minska resistansen på seriemotståndet.","Byta ut parallellmotståndet."]},
-{c:"Spårledningar",q:"Ökar eller minskar spårspänningen när ballastmotståndet ökar?",a:"Ökar.",w:["Minskar.","Förblir oförändrad."]},
-{c:"Spårledningar",q:"När är spårspänningen som högst, på vintern när det är fruset eller på sommaren när det regnar och är varmt?",a:"På vintern när det är fruset.",w:["På sommaren när det regnar och är varmt.","Spårspänningen är alltid densamma."]},
-{c:"Spårledningar",q:"Vad innebär en låg spårspänning ur säkerhetssynpunkt?",a:"Att spårledningen faller lättare.",w:["Att spårledningen blir mindre känslig.","Att reläet drar lättare."]},
-{c:"Spårledningar",q:"Hur förändras spänningen i spåret från regn till torka?",a:"Den ökar.",w:["Den minskar.","Den förblir oförändrad."]},
-{c:"Spårledningar",q:"Hur förändras spänningen i spåret från torka till regn?",a:"Den minskar.",w:["Den ökar.","Den förblir oförändrad."]},
-{c:"Spårledningar",q:"Hur gör du en dragshuntskontroll? Beskriv steg för steg, med de arbetsredskap du använder samt inställningarna som du gör och får vid dragshuntskontrollen.",a:"Börja med shuntresistorn inställd på 0 ohm. Öka resistansen stegvis tills spårreläet drar. Reläet bör dra vid cirka 4 V i spåret, avläst med voltmeter tillsammans med den variabla shuntresistorn.",w:["Börja med 0 ohm och minska resistansen stegvis tills reläet faller. Reläet ska falla vid cirka 2 V.","Börja med 10 ohm och öka spänningen tills reläet faller. Kontrollera med isolationstestare."]},
-{c:"Spårledningar",q:"Vad anger dragshuntskontrollen?",a:"Den lägsta spårspänningen där reläet drar.",w:["Den högsta spårspänningen där reläet faller.","Den lägsta resistansen där spårledningen blir belagd."]},
-{c:"Spårledningar",q:"Vad händer med spårspänningen när det blir lågt ballastmotstånd i spåret?",a:"Det blir låg spårspänning.",w:["Det blir hög spårspänning.","Spårspänningen förblir oförändrad."]},
-{c:"Spårledningar",q:"Vad händer med spårspänningen när det blir högt ballastmotstånd i spåret?",a:"Det blir hög spårspänning.",w:["Det blir låg spårspänning.","Spårspänningen försvinner helt."]},
-{c:"Skyddsjordning",q:"Ange de allmänna anläggningskrav man prioriterar med metoden skyddsjordning.",a:"Personsäkerhet, säker returströmväg.",w:["Lägre energiförbrukning, bättre signalstyrka.","Högre driftspänning, kortare returväg."]},
-{c:"Skyddsjordning",q:"I vilket TRVINFRA-dokument hittar man skyddsjordning av ytterobjekt på elektrifierad bana?",a:"TRVINFRA-00307",w:["TRVINFRA-00141","TRVINFRA-00213"]},
-{c:"Skyddsjordning",q:"I vilket TRVINFRA-dokument hittar man anvisningar för kontaktpressning av kabelsko för aluminiumkabel?",a:"TRVINFRA-00307",w:["TRVINFRA-00141","TRVINFRA-00416"]},
-{c:"Skyddsjordning",q:"Vilken räl ansluts skyddsjordledaren till vid elektrifierad bana?",a:"Den sammanhängande rälen.",w:["I-rälen.","Den närmaste rälen."]},
-{c:"Skyddsjordning",q:"Vilken area i mm² dimensioneras en skyddsledare av Cu-lina som ansluts från ett signalobjekt till S-rälen?",a:"50 mm²",w:["35 mm²","70 mm²"]},
-{c:"Skyddsjordning",q:"Vilken area gäller för en skyddsledare av Al-lina som ansluts från ett signalobjekt till S-rälen?",a:"Minst 70 mm²",w:["Minst 50 mm²","Minst 95 mm²"]},
-{c:"Skyddsjordning",q:"Vilka förbindningar i spåret är klassade som driftjordar?",a:"Kontaktförbindning, rälstvärförbindning, Z-förbindning i S-rälen.",w:["Jordspett, kabelskärm, skyddsledare.","I-räl, isolerskarv, signalkabel."]},
-{c:"Skyddsjordning",q:"Vilket antal jordledare av Cu-lina krävs för jordning av ett växeldriv?",a:"1 × 50 mm²",w:["2 × 50 mm²","1 × 70 mm²"]},
-{c:"Skyddsjordning",q:"Vilket antal jordledare av Al-lina krävs för jordning av ett växeldriv?",a:"1 × minst 70 mm²",w:["2 × minst 50 mm²","1 × minst 50 mm²"]},
-{c:"Skyddsjordning",q:"Vilket antal jordledare av Cu-lina krävs för jordning av ett skåp med signalutrustning?",a:"2 × 50 mm²",w:["1 × 50 mm²","2 × 35 mm²"]},
-{c:"Skyddsjordning",q:"Vilket antal jordledare av Cu-lina krävs för jordning av ett teknikhus?",a:"2 × 50 mm²",w:["1 × 50 mm²","2 × 70 mm²"]},
-{c:"Skyddsjordning",q:"Hur ansluts jordledaren till S-rälen på ett teknikhus?",a:"Med två anslutningar till teknikhusets huvudjordskena.",w:["Med en anslutning direkt till ytterväggen.","Med två anslutningar till teknikhusets kabelstege."]},
-{c:"Skyddsjordning",q:"Var sitter huvudjordskenan på ett teknikhus?",a:"Utvändigt på ytterväggen, märkt med skylt.",w:["Invändigt i ställverksrummet.","Under golvet vid kabelgenomföringen."]},
-{c:"Skyddsjordning",q:"Hur skyddsjordas kraft- och styrkabel i Trafikverkets anläggning längs med en elektrifierad bana?",a:"Med kabelskärmen ansluten till jordplint från det teknikutrymme kabeln utgår från.",w:["Med en separat jordledare ansluten till I-rälen.","Med kabelskärmen ansluten till närmaste växeldriv."]},
-{c:"Växeldriv och kontrollmått",q:"Är växeldrivet av uppkörbart eller icke uppkörbart utförande?",a:"Icke uppkörbart.",w:["Uppkörbart.","Halvuppkörbart."]},
-{c:"Växeldriv och kontrollmått",q:"Hur kan man se om det är icke uppkörbart?",a:"Draglinjalen är inte delad, eller så går det att läsa på märkskylt.",w:["Motorn har en annan färg och saknar handvev.","Det finns alltid två kontrollinjalstag."]},
-{c:"Växeldriv och kontrollmått",q:"Vilken ström ställer man in om vi har en växel med ett uppkörbart driv i 70-serien med 220 V ~ motor och slaglängd 170 mm?",a:"3,5 ± 0,5 A (JEA72-170, TRVINFRA-00308, avsnitt 14 – Funktionsvärde).",w:["2,5 ± 0,5 A","4,5 ± 0,5 A"]},
-{c:"Växeldriv och kontrollmått",q:"Vilket mått måste minst användas för att få slirning vid kontroll av motorströmmen?",a:"Ett mellanlägg, typ hammare eller liknande, minst 5 mm tjockt.",w:["Ett mellanlägg på minst 3 mm.","Ett mellanlägg på minst 10 mm."]},
-{c:"Växeldriv och kontrollmått",q:"Vilka mått får vi ha mellan tunga och stödräl för att få kontroll i ett JEA-växeldriv?",a:"3 mm",w:["5 mm","10 mm"]},
-{c:"Växeldriv och kontrollmått",q:"Vilka mått gäller vid TKK-enheterna?",a:"10 mm",w:["3 mm","5 mm"]},
-{c:"Växeldriv och kontrollmått",q:"Vilka mått gäller vid växeldriven?",a:"3 mm",w:["5 mm","10 mm"]},
-{c:"Växeldriv och kontrollmått",q:"Var sätter ni kontrollmåttet på TKK 4?",a:"Stödknapen mot drivet.",w:["Vid dragstaget.","Mellan tungan och stödrälen."]},
-{c:"Växeldriv och kontrollmått",q:"Var sätter ni kontrollmåttet vid växeldriv 2?",a:"Vid dragstaget.",w:["Vid stödknapen mot drivet.","Vid motorfästet."]},
-{c:"Växeldriv och kontrollmått",q:"Vad betyder en kvadratisk symbol med ett kryss i sig?",a:"Lokalställare.",w:["Växeldriv.","Signallampa."]},
-{c:"Växeldriv och kontrollmått",q:"Vad har handveven för funktion när den sitter i växeldrivet?",a:"Den bryter motorkretsen och kontrollkretsen.",w:["Den bryter endast motorkretsen.","Den bryter endast kontrollkretsen."]}
-];
-
-let order = [], current = 0, correctCount = 0, answered = false;
-const $ = id => document.getElementById(id);
-
-function shuffle(array) {
-  const copy = [...array];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-function startQuiz() {
-  order = shuffle(questions.map((_, i) => i));
-  current = 0;
-  correctCount = 0;
-  $("quizCard").classList.remove("hidden");
-  $("resultCard").classList.add("hidden");
-  renderQuestion();
-}
-function renderQuestion() {
-  answered = false;
-  const q = questions[order[current]];
-  $("counter").textContent = `Fråga ${current + 1} av ${questions.length}`;
-  $("score").textContent = `Rätt: ${correctCount}`;
-  $("progress").style.width = `${(current / questions.length) * 100}%`;
-  $("category").textContent = q.c;
-  $("question").textContent = q.q;
-  $("feedback").textContent = "";
-  $("feedback").className = "feedback";
-  $("nextBtn").disabled = true;
-  $("nextBtn").textContent = current === questions.length - 1 ? "Visa resultat" : "Nästa fråga";
-  const choices = shuffle([{text:q.a, correct:true}, ...q.w.map(text => ({text, correct:false}))]);
-  const box = $("answers");
-  box.innerHTML = "";
-  choices.forEach((choice, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.textContent = `${String.fromCharCode(65 + index)}. ${choice.text}`;
-    button.addEventListener("click", () => chooseAnswer(button, choice, choices));
-    box.appendChild(button);
-  });
-}
-function chooseAnswer(selected, choice, choices) {
-  if (answered) return;
-  answered = true;
-  const buttons = [...$("answers").children];
-  buttons.forEach((button, i) => {
-    button.disabled = true;
-    if (choices[i].correct) button.classList.add("correct");
-  });
-  if (choice.correct) {
-    correctCount++;
-    selected.classList.add("correct");
-    $("feedback").textContent = "Rätt svar!";
-    $("feedback").classList.add("good");
-  } else {
-    selected.classList.add("wrong");
-    $("feedback").textContent = "Fel svar. Rätt svar är markerat med grönt.";
-    $("feedback").classList.add("bad");
-  }
-  $("score").textContent = `Rätt: ${correctCount}`;
-  $("nextBtn").disabled = false;
-}
-function nextQuestion() {
-  if (!answered) return;
-  if (current < questions.length - 1) {
-    current++;
-    renderQuestion();
-  } else {
-    $("quizCard").classList.add("hidden");
-    $("resultCard").classList.remove("hidden");
-    $("resultText").textContent = `Du fick ${correctCount} av ${questions.length} rätt (${Math.round(correctCount / questions.length * 100)} %).`;
-  }
-}
-$("nextBtn").addEventListener("click", nextQuestion);
-$("restartBtn").addEventListener("click", startQuiz);
-$("againBtn").addEventListener("click", startQuiz);
-startQuiz();
-</script>
 </body>
 </html>
